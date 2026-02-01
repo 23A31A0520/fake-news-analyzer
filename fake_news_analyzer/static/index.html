@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Confidence Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fake News Confidence Analyzer</h1>
+            <p class="subtitle">Analyze before you believe</p>
+        </header>
+
+        <main class="card">
+            <div class="input-group">
+                <textarea id="news-text" placeholder="Paste the news article or headline here..." spellcheck="false"></textarea>
+            </div>
+
+            <div class="input-group">
+                <div class="file-drop-area" id="drop-area">
+                    <span class="fake-btn">Choose Image</span>
+                    <span class="file-msg">or drag and drop file here (Optional)</span>
+                    <input class="file-input" type="file" id="image-input" accept="image/png, image/jpeg, image/jpg">
+                </div>
+            </div>
+
+            <button id="analyze-btn" class="btn-optimize" disabled>Analyze Credibility</button>
+
+            <div id="loading" class="loading-spinner"></div>
+
+            <div id="result-area">
+                <div class="result-header">
+                    <h3>Analysis Result</h3>
+                    <span id="final-verdict" style="font-weight: 700; font-size: 1.2rem;"></span>
+                </div>
+
+                <div class="confidence-display">
+                    <div class="bar-container">
+                        <div id="bar-real" class="bar-real"></div>
+                        <div id="bar-fake" class="bar-fake"></div>
+                    </div>
+                    <div class="labels">
+                        <span>Real: <span id="score-real">0</span>%</span>
+                        <span>Fake: <span id="score-fake">0</span>%</span>
+                    </div>
+                </div>
+
+                <div class="explanation">
+                    <strong>Note:</strong> <span id="explanation-text">This result is based on linguistic patterns and available data. It is not an absolute judgment of truth. Please verify with multiple reputable sources.</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
